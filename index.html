@@ -10,31 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #608abf;
-    --accent-soft: #ebf0f6;
-    --accent-ink: #3f6a9f;
-    --text: #1e1e1e;
-    --muted: #6b7280;
-    --line: #e3e8ef;
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --one-bg: #fff8e1;
-    --one-bar: #e0b84c;
+    --accent: #8fb0dc;
+    --accent-soft: #1f2a38;
+    --accent-ink: #a9c4e8;
+    --text: #e8eaed;
+    --muted: #9aa3ad;
+    --line: #2c333d;
+    --bg: #14181d;
+    --card: #1b2027;
+    --one-bg: #2b2616;
+    --one-bar: #c9a240;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --accent: #8fb0dc;
-      --accent-soft: #1f2a38;
-      --accent-ink: #a9c4e8;
-      --text: #e8eaed;
-      --muted: #9aa3ad;
-      --line: #2c333d;
-      --bg: #14181d;
-      --card: #1b2027;
-      --one-bg: #2b2616;
-      --one-bar: #c9a240;
-    }
-  }
+  html { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body {
@@ -71,7 +58,7 @@
     padding: 4px 12px; border-radius: 999px;
     border: 1px solid var(--accent); background: var(--card); color: var(--accent-ink);
   }
-  nav.toc button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  nav.toc button[aria-pressed="true"] { background: var(--accent); color: #14181d; }
 
   section { margin-top: 36px; }
   h2 {
@@ -116,7 +103,7 @@
 
   .script p { margin-top: 8px; }
   .script .lbl {
-    display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+    display: inline-block; font-size: 12px; font-weight: 700; color: #14181d;
     background: var(--accent); border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 2px;
   }
   .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -142,7 +129,10 @@
   }
   @media print {
     nav.toc { display: none; }
+    :root { --accent: #608abf; --accent-soft: #ebf0f6; --accent-ink: #3f6a9f; --text: #1e1e1e; --muted: #6b7280; --line: #e3e8ef; --bg: #fff; --card: #fff; --one-bg: #fff8e1; --one-bar: #e0b84c; }
+    html { color-scheme: light; }
     body { background: #fff; font-size: 12.5px; }
+    .script .lbl { color: #fff; }
     .card, table { break-inside: avoid; }
   }
 </style>
