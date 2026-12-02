@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>陳立倫｜面試攻略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #608abf;
+    --accent-soft: #ebf0f6;
+    --accent-ink: #3f6a9f;
+    --text: #1e1e1e;
+    --muted: #6b7280;
+    --line: #e3e8ef;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --one-bg: #fff8e1;
+    --one-bar: #e0b84c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #8fb0dc;
+      --accent-soft: #1f2a38;
+      --accent-ink: #a9c4e8;
+      --text: #e8eaed;
+      --muted: #9aa3ad;
+      --line: #2c333d;
+      --bg: #14181d;
+      --card: #1b2027;
+      --one-bg: #2b2616;
+      --one-bar: #c9a240;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  a { color: var(--accent-ink); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 64px; }
+
+  header.top { padding: 36px 0 18px; }
+  header.top h1 { font-size: 26px; line-height: 1.35; letter-spacing: .02em; }
+  header.top h1 span { color: var(--accent); }
+  header.top p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+
+  nav.toc {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    display: flex; gap: 6px; align-items: center;
+    overflow-x: auto; white-space: nowrap;
+  }
+  nav.toc a {
+    text-decoration: none; font-size: 14px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+  nav.toc button {
+    margin-left: auto; flex: none;
+    font: inherit; font-size: 14px; cursor: pointer;
+    padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--accent); background: var(--card); color: var(--accent-ink);
+  }
+  nav.toc button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  section { margin-top: 36px; }
+  h2 {
+    font-size: 20px; display: flex; align-items: baseline; gap: 10px;
+    border-left: 4px solid var(--accent); padding-left: 10px;
+  }
+  h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .lead { color: var(--muted); font-size: 15px; margin: 8px 0 14px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px; margin-top: 12px;
+  }
+  .card h3 { font-size: 17px; line-height: 1.5; display: flex; gap: 8px; }
+  .no {
+    flex: none; font-size: 13px; font-weight: 700; color: var(--accent-ink);
+    background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; height: fit-content; margin-top: 2px;
+  }
+  .one {
+    margin-top: 10px; padding: 8px 12px;
+    background: var(--one-bg); border-left: 3px solid var(--one-bar); border-radius: 4px;
+    font-weight: 500;
+  }
+  .card ul { margin: 10px 0 0 1.2em; }
+  .card li { margin: 4px 0; }
+  .card li b { color: var(--accent-ink); font-weight: 500; }
+  .follow { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  .follow b { color: var(--text); font-weight: 500; }
+
+  body.brief .detail { display: none; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+  td:first-child { font-weight: 500; white-space: nowrap; }
+  .tag {
+    display: inline-block; font-size: 12px; line-height: 1.6;
+    padding: 0 7px; margin: 1px 2px 1px 0; border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent-ink);
+  }
+
+  .script p { margin-top: 8px; }
+  .script .lbl {
+    display: inline-block; font-size: 12px; font-weight: 700; color: #fff;
+    background: var(--accent); border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 2px;
+  }
+  .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+  .traits .card { margin-top: 0; }
+  .traits h4 { font-size: 16px; color: var(--accent-ink); }
+  .traits p { font-size: 15px; margin-top: 4px; }
+
+  .formula { font-weight: 500; }
+  .formula span { background: var(--accent-soft); border-radius: 4px; padding: 0 4px; }
+
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 560px) {
+    header.top h1 { font-size: 22px; }
+    nav.toc button { position: fixed; right: 14px; bottom: 16px; padding: 8px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    td { border-bottom: none; padding: 4px 14px; }
+    td:first-child { padding-top: 12px; color: var(--accent-ink); }
+    td:first-child br { display: none; }
+    tr { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    tr:last-child { border-bottom: none; }
+  }
+  @media print {
+    nav.toc { display: none; }
+    body { background: #fff; font-size: 12.5px; }
+    .card, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>陳立倫｜<span>面試攻略</span></h1>
+  <p>AI 應用、雲端與專案管理職缺通用版，20 分鐘讀完。每題先記黃底的「一句話」，再看三個重點，最後看可能的追問。</p>
+</header>
+
+<nav class="toc" aria-label="目錄">
+  <a href="#common">共通點</a>
+  <a href="#intro">自我介紹</a>
+  <a href="#faq">常見題</a>
+  <a href="#deep">職務追問</a>
+  <a href="#ask">反問</a>
+  <a href="#nums">數字</a>
+  <button id="brief" type="button" aria-pressed="false">只看一句話</button>
+</nav>
+
+<!-- 1. Common themes -->
+<section id="common">
+  <h2>四個職缺都在問的五件事 <small>3 分鐘</small></h2>
+  <p class="lead">美綠（AI 應用開發）、伊雲谷（Cloud Engineer）、華經（AI 設計工程師）、神通（專案管理）看似不同，問的其實是同五件事，每件準備一個例子就夠。</p>
+  <table>
+    <thead><tr><th>主題</th><th>你的例子</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>① 把 AI 接進<br>既有系統</td>
+        <td><span class="tag">美綠 RAG＋Function Call</span><span class="tag">華經 整合現有架構</span><br>推薦 Agent 用工具呼叫查資料庫，SQL 篩條件、向量檢索比偏好；OnMind 串接 Google 日曆、OCR 與語音。</td>
+      </tr>
+      <tr>
+        <td>② 資料整理<br>與規格</td>
+        <td><span class="tag">美綠 資料清洗</span><span class="tag">華經 規格設計</span><br>80 篇心得切成 128 段，30 個標籤逐條人工審核；先寫決策票與規格，再實作。</td>
+      </tr>
+      <tr>
+        <td>③ 上線、維運<br>與資安</td>
+        <td><span class="tag">伊雲谷 上版、備份、合規</span><span class="tag">華經 系統維護</span><br>OnMind 以容器部署到 Azure 並上線，金鑰用 secrets、log 不記個人內容；AI Bag crash-free 98.2%。</td>
+      </tr>
+      <tr>
+        <td>④ 溝通與<br>專案推進</td>
+        <td><span class="tag">神通 專案管理</span><span class="tag">伊雲谷 協助各部門</span><br>與 PM、後端、設計、QA 釐清需求與驗收；45 張決策票、5 份 ADR；中日英三語。</td>
+      </tr>
+      <tr>
+        <td>⑤ 快速接手<br>新技術</td>
+        <td><span class="tag">華經 C#／ASP.NET Core</span><span class="tag">伊雲谷 AWS</span><br>2026 年從 Swift 換到 Python／FastAPI，完成兩個專題；工作坊交付過 ASP.NET Core 功能。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 2. Self intro -->
+<section id="intro">
+  <h2>自我介紹 <small>4 分鐘，講約 75 秒</small></h2>
+  <p class="lead">不是你想講什麼，而是面試官想聽什麼。照下面七段的順序講，每段一兩句。</p>
+  <div class="card script">
+    <p><span class="lbl">我是誰</span>我是陳立倫，2020 年起做 iOS 開發，上一份工作在三貝德主導 AI 教育 App「AI Bag」從零到上架，下載 5,000+、評分 4.6。</p>
+    <p><span class="lbl">人格特質</span>我習慣先把問題拆清楚，用真實樣本驗證後再決定做法，日文系的背景也讓我喜歡在技術和人之間溝通，中日英三語都能工作。</p>
+    <p><span class="lbl">轉職動機</span>做 AI Bag 時我串接了語音喚醒和 AI 對話，因此對 AI 應用產生興趣，App 上線、專案告一段落後，我決定往這個方向發展。</p>
+    <p><span class="lbl">來 TibaMe</span>為了補齊後端、雲端和 AI 的完整能力，我修習緯育 TibaMe 300 多小時的課程，並取得 NVIDIA RAG Agents 證書。</p>
+    <p><span class="lbl">專題角色</span>團隊專題我負責桌遊推薦 Agent 和 AI 語音主持；個人專題「心上 OnMind」從需求到部署 Azure 都由我完成，已經上線。</p>
+    <p><span class="lbl">難題與解法</span>例如語音主持曾自己往下推流程，我改用 LangGraph 由程式決定流程，讓模型專心說話。</p>
+    <p><span class="lbl">帶給公司</span>我能把需求拆成「交給模型判斷、由程式固定執行、由人覆核」三部分，做成可測試、可上線的 AI 功能，也能和各部門把需求與驗收講清楚。</p>
+  </div>
+  <div class="traits detail">
+    <div class="card"><h4>先拆解再動手</h4><p>推薦 Agent 開工前拆成 22 張決策單，再拆成 13 張實作單。</p></div>
+    <div class="card"><h4>用實測做決定</h4><p>名片辨識用 16 張真實名片比較，語音模型用試聽原型比較。</p></div>
+    <div class="card"><h4>喜歡當橋樑</h4><p>從外語系、導遊到工程師，一直在用語言幫人解決問題。</p></div>
+  </div>
+</section>
+
+<!-- 3. Common questions -->
+<section id="faq">
+  <h2>面試常見題 <small>8 分鐘</small></h2>
+
+  <article class="card">
+    <h3><span class="no">Q1</span>你的優點與缺點？</h3>
+    <p class="one">優點是會先把問題拆清楚再動手；要加強的是有時拆得太細、起步較慢，現在用「先做可丟的原型」來改善。</p>
+    <ul class="detail">
+      <li><b>優點</b>：推薦 Agent 開工前，我把決策拆成 22 張決策單、寫成規格，再拆成 13 張實作單，每張都先寫測試再寫程式。</li>
+      <li><b>要加強</b>：語音主持一開始想先在文件上選好模型，花了不少時間。</li>
+      <li><b>改善</b>：後來直接做試聽原型、自己對著麥克風測，很快確認 Flash 夠用，也提早發現模型會自己推進流程。</li>
+    </ul>
+    <p class="follow detail"><b>追問：還有嗎？</b>語音主持目前只有我測過，多人同時說話是我下一步要補的測試。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">Q2</span>為什麼轉職？為什麼來上這個班？</h3>
+    <p class="one">做 AI 教育 App 時接觸語音和 AI 對話，讓我對 AI 應用產生興趣，App 上線後我決定把 AI 這一層做深。</p>
+    <ul class="detail">
+      <li><b>起點</b>：在三貝德主導 AI Bag 從零到上架，串接 Azure Speech 語音喚醒和 AI 對話。</li>
+      <li><b>想補的能力</b>：做 App 時是呼叫現成的 AI，我想自己決定模型怎麼用、資料怎麼準備、服務怎麼部署。</li>
+      <li><b>行動</b>：修習 300 多小時課程、取得 NVIDIA RAG Agents 證書，完成兩個專題，其中一個已上線。</li>
+    </ul>
+    <p class="follow detail"><b>被問離職原因：</b>只講「負責的 App 上線、專案告一段落」，接著講轉職動機。<br><b>追問：iOS 經驗有什麼用？</b>我做過即時音訊（WebRTC、麥克風仲裁）和上架品質管理，做 AI 產品時會站在使用者那一端想體驗。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">Q3</span>為什麼應徵我們公司？為什麼投這個職缺？</h3>
+    <p class="one formula">公式：「貴公司在做 <span>＿＿</span>，這個職缺需要 <span>＿＿</span>，我做過 <span>＿＿</span>，所以能 <span>＿＿</span>。」</p>
+    <ul class="detail">
+      <li><b>面試前查三件事</b>：主要產品或客戶、最近的新聞、職缺內容的第一條。</li>
+      <li><b>「我做過」只講一個例子</b>：從上方五件事挑最對得上的那件。</li>
+      <li><b>範例</b>：這個職缺需要把 AI 接進既有系統，我在 OnMind 從使用者痛點、模型比較到部署 Azure 都做過一輪，所以能很快接手。</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">Q4</span>請用實際案例證明你比別人更適合</h3>
+    <p class="one">我做過真正上架的產品，也會用真實樣本驗證 AI 的輸出，不只是呼叫 API。</p>
+    <ul class="detail">
+      <li><b>上架經驗</b>：AI Bag 下載 5,000+、crash-free 98.2%，我熟悉從需求、測試到上線的完整流程。</li>
+      <li><b>案例</b>：OnMind 用真實名片和真人錄音比較輸出格式，strict JSON schema 會讓模型編造欄位（3/24），json_object 是 0/36，所以選用 json_object。</li>
+      <li><b>溝通</b>：中日英三語，曾用英文和海外廠商協調技術需求。</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">Q5</span>你在專案中的角色？遇到什麼困難、怎麼解決？理想的工作環境？</h3>
+    <p class="one">我負責桌遊推薦 Agent 和 AI 語音主持；最大的困難是語音模型會自己往下推流程，我改成由程式決定流程。</p>
+    <ul class="detail">
+      <li><b>困難</b>：試聽時打斷主持人再說「繼續」，它不接原本的話，反而自己編新內容，直接跳到下一個階段。</li>
+      <li><b>解法</b>：用 LangGraph 排流程，第幾回合、哪個階段、要說哪幾條規則都由程式決定，模型只負責說出來。</li>
+      <li><b>結果</b>：流程不再跳，主持功能 140 個情境都有自動測試。</li>
+    </ul>
+    <p class="follow detail"><b>理想環境：</b>需求和驗收標準講清楚、願意讓工程師先實測再決定，而且有真實使用者回饋可以持續改進的團隊。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">Q6</span>在培訓班學到了什麼？</h3>
+    <p class="one">學到把 AI 從想法做到上線的完整流程：資料、模型、驗證到部署。</p>
+    <ul class="detail">
+      <li><b>RAG 與 Agent</b>：資料切段、向量檢索、引用來源、工具呼叫，落實在推薦 Agent。</li>
+      <li><b>驗證 AI</b>：LLM 每次回答都不一樣，所以另外寫評估題組，用真的模型量分數。</li>
+      <li><b>團隊協作</b>：合併 17 支 PR、審查組員 PR 50 餘支，用決策票和 ADR 讓大家對齊。</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">Q8</span>選工作時考量哪些因素？</h3>
+    <p class="one">最看重能不能把 AI 用在真實流程，做出每天有人在用的工具。</p>
+    <ul class="detail">
+      <li><b>工作內容</b>：能接觸真實資料和使用者。</li>
+      <li><b>團隊</b>：重視驗證與品質，願意花時間把需求講清楚。</li>
+      <li><b>發揮空間</b>：能用到溝通和三語能力，和不同部門或客戶合作。</li>
+    </ul>
+    <p class="follow detail"><b>地點與薪資：</b>雙北、遠端都可以；薪資等對方問到再談。</p>
+  </article>
+</section>
+
+<!-- 4. Role follow-ups -->
+<section id="deep">
+  <h2>職務共通的追問 <small>4 分鐘</small></h2>
+  <p class="lead">對應上方五件事，技術主管最常往下挖的六題。</p>
+
+  <article class="card">
+    <h3><span class="no">T1</span>怎麼把 AI 接進既有系統和資料？</h3>
+    <p class="one">用工具呼叫讓 LLM 去查資料、叫系統，但條件篩選、排序和權限都由程式掌控。</p>
+    <ul class="detail">
+      <li><b>推薦 Agent</b>：LLM 決定追問還是呼叫「查桌遊」工具；人數、時長用 SQL 篩，偏好用向量檢索，再以 RRF 合併名次。</li>
+      <li><b>引用來源</b>：推薦理由要引用心得片段，不屬於那款桌遊的引用由程式丟棄。</li>
+      <li><b>外部系統</b>：OnMind 串接 Google 日曆、OCR 和語音；LLM、embedding 與即時語音都包成整合層，雲端和測試替身可以切換。</li>
+    </ul>
+    <p class="follow detail"><b>追問：只有 16 款為什麼要向量？</b>標籤只涵蓋固定的說法，向量能接住玩家其他的形容，推薦理由也有片段可查。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">T2</span>什麼交給 LLM、什麼交給程式？怎麼防幻覺？</h3>
+    <p class="one">先看出錯的代價：代價低、說法多變的交給 LLM，代價高、必須照順序的交給程式，中間由人把關。</p>
+    <ul class="detail">
+      <li><b>交給 LLM</b>：要追問還是推薦，玩家說法太多變，用規則寫不完，推錯一款的代價也低。</li>
+      <li><b>交給程式</b>：主持要照規則書一步一步走；推薦有三道護欄：人數必填、只推薦查到的桌遊、一則訊息最多查兩次。</li>
+      <li><b>由人把關</b>：標籤詞彙表由人審過；OnMind 的 AI 結果要使用者在確認畫面勾選才寫入。</li>
+    </ul>
+    <p class="follow detail"><b>追問：怎麼驗證？</b>pytest 驗程式，10 題 20 輪評估題組量 LLM。結果整組講：條件分 49/65、偏好分 25/30、人工 37/42、Demo 題 1/3，原因是標籤分數和相似度權重一樣，下一步是調整排序權重。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">T3</span>部署、維運和資安怎麼做？</h3>
+    <p class="one">OnMind 用容器部署到 Azure Container Apps 並上線，金鑰、權限和 log 都有明確規則。</p>
+    <ul class="detail">
+      <li><b>部署</b>：Dockerfile 打包，資料庫用 Azure DocumentDB，部署後跑雲端冒煙測試；另有匯出、匯入與重置腳本。</li>
+      <li><b>資安</b>：金鑰以 secrets 注入，每筆查詢都帶擁有者 ID，log 只記錯誤類型與路由，不記個人內容。</li>
+      <li><b>成本</b>：用實測 token 估算 LLM 月費約 US$3–6，並把 Azure 費用查詢做成可重複使用的 Skill。</li>
+    </ul>
+    <p class="follow detail"><b>追問：上版流程？</b>目前用部署腳本加冒煙測試，下一步是接成自動測試、自動部署。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">T4</span>怎麼管需求、進度和變更？</h3>
+    <p class="one">先把決策寫下來，拆成有驗收條件的小票；需求變更時，列出受影響的項目再一起更新。</p>
+    <ul class="detail">
+      <li><b>拆解</b>：團隊專題寫了 45 張決策票、2 份規格、23 張實作票，5 份 ADR 都由我撰寫。</li>
+      <li><b>變更</b>：四項需求變更都逐項列出受影響的前提並更新，原有的票全部延續使用。</li>
+      <li><b>協作</b>：在三貝德與 PM、後端、設計、QA 釐清需求、API 規格與驗收項目。</li>
+    </ul>
+    <p class="follow detail"><b>追問：規格對不上或意見不同怎麼辦？</b>後端臨時換人、API 慣例不一致時，我先找出早期文件當共同基準，再提議提高討論頻率、每次只釐清一兩個問題，規格就逐步收斂。</p>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">T5</span>程式是 AI 寫的嗎？</h3>
+    <p class="one">大量由 AI 協助，我負責需求、選型、驗收標準和最後的決定。</p>
+    <ul class="detail">
+      <li><b>流程</b>：先寫規格、決策票和驗收測試，再讓 AI 實作（SDD／TDD）。</li>
+      <li><b>分工</b>：OnMind 由 Claude Code 規劃與審查、Codex 實作；團隊專題用 Orca 派工。</li>
+      <li><b>把關</b>：工作坊設定開發、審查、安全預檢三個 AI 角色，審查角色唯讀，測試沒過就不能結束。</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3><span class="no">T6</span>這項技術你沒做過，怎麼辦？</h3>
+    <p class="one">公式：說清楚做到哪，舉最接近的經驗，再說怎麼補。</p>
+    <ul class="detail">
+      <li><b>AWS</b>：實作在 Azure（容器部署、資料庫、secrets、費用），雲端概念相通，我會先跑通一次部署，再補監控和權限。</li>
+      <li><b>C#／ASP.NET Core</b>：工作坊用 AI 協作交付過 ASP.NET Core 工單功能；Swift 和 C# 都是強型別語言，我今年也從 Swift 換到 Python 完成兩個專題。</li>
+      <li><b>LLM 微調</b>：課程學過概念，專題用 RAG 和提示詞解決；我會先比較改提示詞、加檢索、微調三種做法的成本再決定。</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 5. Ask the company -->
+<section id="ask">
+  <h2>反問公司 <small>1 分鐘，挑兩題</small></h2>
+  <div class="card">
+    <ul>
+      <li>這個職位進來的前三個月，最希望我完成什麼？</li>
+      <li>團隊導入 AI 或新系統時，最常卡在哪個環節？</li>
+      <li>一個功能怎麼決定可以上線？驗收由誰負責？</li>
+      <li>這個職位平常和哪些部門合作最多？</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Numbers -->
+<section id="nums">
+  <h2>數字速查 <small>面試前再看一次</small></h2>
+  <table>
+    <tbody>
+      <tr><td>AI Bag</td><td>下載 5,000+、評分 4.6、crash-free 98.2%</td></tr>
+      <tr><td>TalkMate</td><td>啟動 API 等待縮短 74%、通話使用率 2 個月提升 39%</td></tr>
+      <tr><td>課程</td><td>300+ 小時、NVIDIA RAG Agents 證書</td></tr>
+      <tr><td>OnMind</td><td>16 張名片 OCR 只錯 1 字、json_object 0/36（strict 3/24）、832 項測試、月費約 US$3–6</td></tr>
+      <tr><td>推薦 Agent</td><td>16 款桌遊、128 段心得、30 個標籤、10 題 20 輪評估題組</td></tr>
+      <tr><td>語音主持</td><td>13 個節點、8 個工具、12 句閒聊誤呼叫 7 次 → 整句核對、Flash 語音費用約 Plus 的 1/13</td></tr>
+      <tr><td>團隊協作</td><td>合併 17 支 PR、審查 50 餘支、45 張決策票、5 份 ADR</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p><a href="https://alangogoro.github.io/one-page-resume/">一頁式履歷</a>　2026 年 12 月</p>
+</footer>
+
+</div>
+<script>
+  const btn = document.getElementById('brief');
+  btn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('brief');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '顯示全部' : '只看一句話';
+  });
+</script>
+</body>
+</html>
